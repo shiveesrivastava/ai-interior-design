@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
+import '../widgets/app_ui.dart';
 import 'home_screen.dart';
 
-// First screen shown when the app opens. Displays briefly, then
-// automatically navigates to the Home screen.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
-
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
@@ -14,50 +12,28 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // Wait 2 seconds, then move to Home. mounted check avoids navigating
-    // after the widget has been disposed (e.g. user closed app quickly).
-    Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const HomeScreen()),
-        );
-      }
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      if (mounted) Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const HomeScreen()));
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Scaffold(
-      backgroundColor: colorScheme.primary,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.chair_alt_rounded,
-              size: 80,
-              color: colorScheme.onPrimary,
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'AI Interior Designer',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: colorScheme.onPrimary,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Reimagine your space with AI',
-              style: TextStyle(
-                fontSize: 14,
-                color: colorScheme.onPrimary.withValues(alpha: 0.8),
-              ),
-            ),
-          ],
+      body: RoomAiBackground(
+        child: Center(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 700),
+            builder: (context, value, child) => Opacity(opacity: value, child: Transform.scale(scale: .94 + value * .06, child: child)),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Container(width: 78, height: 78, decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary, borderRadius: BorderRadius.circular(27)), child: Icon(Icons.auto_awesome_rounded, size: 39, color: Theme.of(context).colorScheme.onPrimary)),
+              const SizedBox(height: 22),
+              const Text('ROOMAI', style: TextStyle(fontSize: 30, letterSpacing: 5, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 8),
+              Text('shape the feeling of home', style: Theme.of(context).textTheme.bodySmall),
+            ]),
+          ),
         ),
       ),
     );

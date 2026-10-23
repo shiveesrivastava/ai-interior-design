@@ -27,28 +27,34 @@ class ImageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(borderRadius),
-      child: SizedBox(
-        width: double.infinity,
-        height: height,
-        child: localFile != null
-            ? Image.file(localFile!, fit: BoxFit.cover)
-            : memoryBytes != null
-            ? Image.memory(memoryBytes!, fit: BoxFit.cover)
-            : CachedNetworkImage(
-          imageUrl: networkUrl!,
-          fit: BoxFit.cover,
-          placeholder: (context, url) => Container(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            child: const Center(child: CircularProgressIndicator()),
-          ),
-          errorWidget: (context, url, error) => Container(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            child: const Center(
-              child: Icon(Icons.broken_image_outlined, size: 40),
-            ),
-          ),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(borderRadius),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(borderRadius),
+        child: SizedBox(
+          width: double.infinity,
+          height: height,
+          child: localFile != null
+              ? Image.file(localFile!, fit: BoxFit.cover)
+              : memoryBytes != null
+                  ? Image.memory(memoryBytes!, fit: BoxFit.cover)
+                  : CachedNetworkImage(
+                      imageUrl: networkUrl!,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) => Container(
+                        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        child: const Center(child: CircularProgressIndicator()),
+                      ),
+                      errorWidget: (context, url, error) => Container(
+                        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        child: const Center(
+                          child: Icon(Icons.broken_image_outlined, size: 40),
+                        ),
+                      ),
+                    ),
         ),
       ),
     );

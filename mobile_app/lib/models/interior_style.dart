@@ -1,47 +1,31 @@
 // Represents one interior design style the user can pick (e.g. "scandinavian").
 class InteriorStyle {
-  final String id;       // short name of the style
-  final String label;    // shown to user
-  final String emoji;    // small visual touch for the style chip
-  final String prompt;   // full text dropped into the prompt box when tapped
+  final String id;    // matches the backend's style name
+  final String label; // shown to user
+
+  // True only for the "Custom" chip: the user types their own style.
+  final bool isCustom;
 
   const InteriorStyle({
     required this.id,
     required this.label,
-    required this.emoji,
-    required this.prompt,
+    this.isCustom = false,
   });
+
+  // Value for the backend's `style` field.
+  String get backendStyle => id;
+
+  // Value for the backend's `custom_style_prompt` field (null when not needed).
+  String? customPromptFor(String typedByUser) {
+    if (isCustom) return typedByUser.trim();
+    return null;
+  }
 }
 
-// Quick-pick suggestions. Tapping one fills the prompt box; the user can then
-// edit it freely (the backend accepts any prompt of 3-500 characters).
+// The style chips shown on the Upload screen: 3 presets + Custom.
 const List<InteriorStyle> availableStyles = [
-  InteriorStyle(
-    id: 'scandinavian',
-    label: 'Scandinavian',
-    emoji: '🪵',
-    prompt: 'Scandinavian style room with light wood furniture, white walls, '
-        'soft neutral textiles, cozy lighting and lots of natural light',
-  ),
-  InteriorStyle(
-    id: 'royal',
-    label: 'Royal',
-    emoji: '👑',
-    prompt: 'Royal luxurious room with ornate gold-trimmed furniture, rich '
-        'velvet fabrics, a crystal chandelier and deep jewel tones',
-  ),
-  InteriorStyle(
-    id: 'industrial',
-    label: 'Industrial',
-    emoji: '🏭',
-    prompt: 'Industrial loft style room with exposed brick, black metal '
-        'fixtures, leather furniture and warm Edison bulb lighting',
-  ),
-  InteriorStyle(
-    id: 'bohemian',
-    label: 'Bohemian',
-    emoji: '🌿',
-    prompt: 'Bohemian style room with layered patterned rugs, macrame, lots '
-        'of indoor plants, rattan furniture and warm earthy colors',
-  ),
+  InteriorStyle(id: 'scandinavian', label: 'Scandinavian'),
+  InteriorStyle(id: 'royal', label: 'Royal'),
+  InteriorStyle(id: 'industrial', label: 'Industrial'),
+  InteriorStyle(id: 'custom', label: 'Custom', isCustom: true),
 ];

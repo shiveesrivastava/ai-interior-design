@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
+import '../models/design_request.dart';
 import '../models/generate_response.dart';
 
 // Handles all communication with the FastAPI backend (API contract v3.0).
@@ -11,34 +12,39 @@ import '../models/generate_response.dart';
 class ApiService {
   // Your PC's Wi-Fi address (from `ipconfig`). It can change when the
   // router reassigns it, so update it if the app stops reaching the backend.
-  static const String baseUrl = "http://192.168.88.7:8000";
+  static const String baseUrl = "http://192.168.88.9:8000";
 
-  // Sends the room photo and the user's style description to the backend and
-  // waits for the generated image. Throws an Exception with a readable
-  // message on failure.
-  //
-  // `style` is the free-text description typed by the user. It is sent as a
-  // custom style (style=custom), which the backend requires to come with both
-  // base_prompt and custom_style_prompt (3-500 characters each).
-  static Future<GenerateResponse> generateDesign({
-    required File imageFile,
-    required String style,
-  }) async {
+  // Sends the room photo and the user's choices to the backend and waits for
+  // the generated image. Throws an Exception with a readable message on failure.
+  static Future<GenerateResponse> generateDesign(DesignRequest design) async {
     final uri = Uri.parse("$baseUrl/generate/");
 
     final request = http.MultipartRequest('POST', uri);
     request.headers['ngrok-skip-browser-warning'] = 'true';
-    request.fields['base_prompt'] = style;
-    request.fields['style'] = 'custom';
-    request.fields['custom_style_prompt'] = style;
-    request.fields['operation'] = 'redesign';
+
+    // What exactly to change / add (3-500 characters, required).
+    request.fields['base_prompt'] = design.description;
+    // Chosen style (scandinavian / royal / industrial / custom).
+    request.fields['style'] = design.style;
+    // Only needed when style == custom (3-500 characters).
+    if (design.customStylePrompt != null) {
+      request.fields['custom_style_prompt'] = design.customStylePrompt!;
+    }
+    // redesign or add_furniture.
+    request.fields['operation'] = design.operation;
+    // add_furniture needs the spot the user tapped.
+    if (design.clickX != null && design.clickY != null) {
+      request.fields['click_x'] = design.clickX.toString();
+      request.fields['click_y'] = design.clickY.toString();
+    }
     request.fields['user_id'] = 'flutter_app_user';
+
     request.files.add(
       // The backend checks the content type, so send the real one.
       await http.MultipartFile.fromPath(
         'file',
-        imageFile.path,
-        contentType: _mediaTypeFor(imageFile.path),
+        design.imageFile.path,
+        contentType: _mediaTypeFor(design.imageFile.path),
       ),
     );
 

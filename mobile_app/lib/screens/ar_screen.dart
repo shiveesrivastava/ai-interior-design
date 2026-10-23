@@ -224,11 +224,11 @@ class _ArScreenState extends State<ArScreen> {
                                 imageUrl: widget.generatedImageUrl!,
                                 width: 280,
                                 fit: BoxFit.contain,
-                                placeholder: (context, url) => const SizedBox(
+                                placeholder: (context, url) => SizedBox(
                                   width: 280,
                                   height: 280,
                                   child: Center(
-                                    child: CircularProgressIndicator(),
+                                    child: CircularProgressIndicator(color: Theme.of(context).colorScheme.primary),
                                   ),
                                 ),
                                 errorWidget: (context, url, error) =>
@@ -252,11 +252,11 @@ class _ArScreenState extends State<ArScreen> {
 
         // Opacity control
         Container(
-          color: Colors.black,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          color: const Color(0xFF111713),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              const Icon(Icons.opacity, color: Colors.white, size: 20),
+              Icon(Icons.opacity, color: Theme.of(context).colorScheme.primary, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Slider(

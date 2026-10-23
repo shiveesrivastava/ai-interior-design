@@ -23,10 +23,10 @@ class StyleChip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: isSelected ? colorScheme.primary : colorScheme.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected ? colorScheme.primary : colorScheme.outlineVariant,
             width: 1.5,
@@ -35,8 +35,6 @@ class StyleChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(style.emoji, style: const TextStyle(fontSize: 18)),
-            const SizedBox(width: 8),
             Text(
               style.label,
               style: TextStyle(

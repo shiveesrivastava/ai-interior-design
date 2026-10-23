@@ -54,6 +54,8 @@ class _ArPlacementScreenState extends State<ArPlacementScreen> {
   bool _placed = false;
   double _widthMeters = 1.0; // real-world width of the image
   double _yawRadians = 0.0; // rotation around the surface normal
+  double _opacity = 1.0;
+  int _placementGeneration = 0;
 
   // The red surface dots are shown while scanning, then hidden after placing.
   bool _planesVisible = true;
@@ -168,7 +170,7 @@ class _ArPlacementScreenState extends State<ArPlacementScreen> {
 
   // (Re)creates the image slab at the last tapped spot using the current
   // size and rotation. Used for first placement and for every adjustment.
-  void _placeNode() {
+  Future<void> _placeNode() async {
     final controller = _controller;
     final position = _anchorPosition;
     final rot = _anchorRotation;
@@ -176,6 +178,10 @@ class _ArPlacementScreenState extends State<ArPlacementScreen> {
     if (controller == null || position == null || rot == null || bytes == null) {
       return;
     }
+
+    final generation = ++_placementGeneration;
+    final textureBytes = await _textureBytesWithOpacity(bytes, _opacity);
+    if (generation != _placementGeneration || controller != _controller) return;
 
     if (_placed) {
       controller.removeNode(nodeName: _nodeName);
@@ -187,8 +193,11 @@ class _ArPlacementScreenState extends State<ArPlacementScreen> {
     // Fully matte (no metal, no gloss) so the image isn't streaked with
     // reflections or uneven highlights from the room lighting.
     final material = ArCoreMaterial(
+      // When opacity is below 100%, [textureBytes] is a PNG with an alpha
+      // channel. ARCore then uses its transparent textured material instead
+      // of treating a JPEG as fully opaque.
       color: Colors.white,
-      textureBytes: bytes,
+      textureBytes: textureBytes,
       metallic: 0.0,
       roughness: 1.0,
       reflectance: 0.0,
@@ -222,6 +231,26 @@ class _ArPlacementScreenState extends State<ArPlacementScreen> {
 
     controller.addArCoreNodeWithAnchor(node);
     if (!_placed) setState(() => _placed = true);
+  }
+
+  Future<Uint8List> _textureBytesWithOpacity(Uint8List bytes, double opacity) async {
+    if (opacity >= 0.999) return bytes;
+
+    final codec = await ui.instantiateImageCodec(bytes);
+    final frame = await codec.getNextFrame();
+    final image = frame.image;
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    final paint = Paint()..color = Color.fromRGBO(255, 255, 255, opacity);
+    canvas.drawImage(image, Offset.zero, paint);
+    final picture = recorder.endRecording();
+    final rendered = await picture.toImage(image.width, image.height);
+    final data = await rendered.toByteData(format: ui.ImageByteFormat.png);
+    image.dispose();
+    rendered.dispose();
+    picture.dispose();
+    if (data == null) return bytes;
+    return data.buffer.asUint8List();
   }
 
   // ---- Two-finger gestures -------------------------------------------------
@@ -279,6 +308,54 @@ class _ArPlacementScreenState extends State<ArPlacementScreen> {
     _placeNode();
   }
 
+  void _showOpacityPicker() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF18221B),
+      showDragHandle: true,
+      builder: (sheetContext) {
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text('Image opacity', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                      Text('${(_opacity * 100).round()}%', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w700)),
+                    ],
+                  ),
+                  Slider(
+                    value: _opacity,
+                    min: 0.15,
+                    max: 1.0,
+                    divisions: 17,
+                    label: '${(_opacity * 100).round()}%',
+                    onChanged: _placed
+                        ? (value) {
+                            setState(() => _opacity = value);
+                            setSheetState(() {});
+                            _placeNode();
+                          }
+                        : null,
+                  ),
+                  Text(
+                    _placed ? 'Adjust how strongly the design appears in your room.' : 'Place the design first to adjust its opacity.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   void _remove() {
     _controller?.removeNode(nodeName: _nodeName);
     setState(() => _placed = false);
@@ -324,7 +401,7 @@ class _ArPlacementScreenState extends State<ArPlacementScreen> {
             onArCoreViewCreated: _onArCoreViewCreated,
             enableTapRecognizer: true,
             enablePlaneRenderer: true,
-            planeColor: Colors.red,
+            planeColor: const Color(0xFFAEC3A6),
           ),
           // Watches for two-finger pinch/twist. It only observes touches
           // (it doesn't consume them), so single taps still reach ARCore.
@@ -393,6 +470,11 @@ class _ArPlacementScreenState extends State<ArPlacementScreen> {
                   onPressed: _placed ? _rotate90 : null,
                 ),
                 _ControlButton(
+                  icon: Icons.opacity,
+                  label: 'Opacity',
+                  onPressed: _showOpacityPicker,
+                ),
+                _ControlButton(
                   icon: _planesVisible
                       ? Icons.grid_off
                       : Icons.grid_on,
@@ -432,14 +514,16 @@ class _ControlButton extends StatelessWidget {
         FloatingActionButton.small(
           heroTag: label,
           onPressed: onPressed,
-          backgroundColor: onPressed == null ? Colors.grey : Colors.white,
-          foregroundColor: Colors.black,
+          backgroundColor: onPressed == null
+              ? const Color(0xFF29332C)
+              : Theme.of(context).colorScheme.primary,
+          foregroundColor: Theme.of(context).colorScheme.onPrimary,
           child: Icon(icon),
         ),
         const SizedBox(height: 4),
         Text(
           label,
-          style: const TextStyle(color: Colors.white, fontSize: 11),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 11),
         ),
       ],
     );

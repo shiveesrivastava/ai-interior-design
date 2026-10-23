@@ -43,3 +43,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Project-specific files
+mobile_app.zip
+backend/.env
+backend/venv/
+backend/__pycache__/
+mobile_app/.dart_tool/
+mobile_app/build/

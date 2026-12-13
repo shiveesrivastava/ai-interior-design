@@ -1,0 +1,71 @@
+{
+  "experiment": "EXP-2 structure preservation by style",
+  "started": "2026-12-12T15:08:50",
+  "status": "complete (pilot, not final)",
+  "pilot": true,
+  "notebook_cells": "2,3 (models), 49 (protocol)",
+  "model_revisions": {
+    "stable-diffusion-v1-5/stable-diffusion-v1-5": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "lllyasviel/sd-controlnet-depth": "35e42a3ea49845b3c76f202f145f257b9fb1b7d4",
+    "LiheYoung/depth-anything-base-hf": "fbce2ff06a429af8a3fdb9296c6a922a37e43482"
+  },
+  "conditions": {
+    "scandinavian": "modern scandinavian living room, warm lighting, minimal, photorealistic",
+    "industrial": "industrial loft, exposed brick, dark tones, photorealistic",
+    "bohemian": "bohemian room, earth tones, plants, warm, photorealistic",
+    "luxury": "luxury room, gold accents, velvet, photorealistic"
+  },
+  "negative_prompt": "ugly, blurry, cartoon, unrealistic",
+  "steps": 20,
+  "guidance_scale": 7.5,
+  "controlnet_conditioning_scale": 1.0,
+  "scheduler": "UniPCMultistepScheduler",
+  "dtype": "float16 (weights cast from full-precision safetensors at load)",
+  "memory_options": [
+    "enable_model_cpu_offload",
+    "enable_attention_slicing"
+  ],
+  "safety_checker": "enabled",
+  "seeds": [
+    0
+  ],
+  "seed_mechanism": "torch.Generator('cpu').manual_seed(seed) per generation",
+  "preprocessing": "PIL open -> RGB -> resize((512,512)) default resample (aspect ratio not preserved)",
+  "depth_scoring": "transformers depth-estimation pipeline (Depth Anything base, fp32, CUDA) 'depth' output: 8-bit min-max normalised; Pearson over all 512x512 pixels; same model for conditioning and scoring",
+  "std_convention": "sample standard deviation (ddof=1); population std (ddof=0) also stored for comparison with notebook code",
+  "files": [
+    "bedroom_01.jpg",
+    "dining_room_01.jpg",
+    "living_room_01.jpg",
+    "living_room_11.jpg",
+    "bedroom_10.jpg"
+  ],
+  "manifest_sha256": "2e65e41f5b690e6e5a2a45479495621a1f2946ca0c28d45698371be2f2231035",
+  "env": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.14.1+cu132",
+    "diffusers": "0.41.0",
+    "transformers": "5.20.2",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "PIL": "12.3.0",
+    "segment_anything": "installed (no __version__)",
+    "safetensors": "0.8.0",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cuda_runtime": "13.2",
+    "gpu_total_mem_gib": 7.996
+  },
+  "errors": [],
+  "resumed_rows_skipped": 0,
+  "model_load_seconds": 12.102253200020641,
+  "run_seconds": 150.55995290001738,
+  "new_rows": 20,
+  "peak_cuda_mem_allocated_gib": 3.592012882232666,
+  "peak_cuda_mem_reserved_gib": 3.7734375,
+  "rows_total": 20,
+  "expected_rows": 20,
+  "finished": "2026-12-12T15:11:36"
+}

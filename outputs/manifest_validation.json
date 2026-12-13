@@ -1,0 +1,69 @@
+{
+  "created": "2026-12-12T15:24:20",
+  "dataset_dir": "D:\\Anagha MR\\RoomAI_Camera_Ready\\data\\roomai-test-set",
+  "labels_file": "D:\\Anagha MR\\RoomAI_Camera_Ready\\metadata\\labels_size_lighting.csv",
+  "manifest": "D:\\Anagha MR\\RoomAI_Camera_Ready\\outputs\\manifest.csv",
+  "manifest_sha256": "2e65e41f5b690e6e5a2a45479495621a1f2946ca0c28d45698371be2f2231035",
+  "counts_canonical_29": {
+    "total": 29,
+    "room": {
+      "bedroom": 10,
+      "dining room": 7,
+      "living room": 12
+    },
+    "size": {
+      "Medium": 8,
+      "Small": 17,
+      "Large": 4
+    },
+    "lighting": {
+      "Normal": 12,
+      "Bright": 11,
+      "Dim": 6
+    }
+  },
+  "expected": {
+    "total": 29,
+    "room": {
+      "living room": 12,
+      "bedroom": 10,
+      "dining room": 7
+    },
+    "size": {
+      "Small": 17,
+      "Medium": 8,
+      "Large": 4
+    },
+    "lighting": {
+      "Bright": 11,
+      "Normal": 12,
+      "Dim": 6
+    }
+  },
+  "counts_original_25_subset": {
+    "total": 25,
+    "room": {
+      "bedroom": 9,
+      "dining room": 7,
+      "living room": 9
+    },
+    "size": {
+      "Medium": 7,
+      "Small": 14,
+      "Large": 4
+    },
+    "lighting": {
+      "Normal": 12,
+      "Bright": 11,
+      "Dim": 2
+    }
+  },
+  "added_images": [
+    "bedroom_10.jpg",
+    "living_room_10.jpg",
+    "living_room_11.jpg",
+    "living_room_12.jpg"
+  ],
+  "problems": [],
+  "status": "PASS"
+}

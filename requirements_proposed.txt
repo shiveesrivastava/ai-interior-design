@@ -1,0 +1,39 @@
+# requirements_proposed.txt - PROPOSAL ONLY (nothing installed)
+#
+# Environment inspected on 2026-12-11/12: Python 3.10.11, .venv, RTX 4060 Laptop (8 GB).
+#
+# MANDATORY reruns (EXP-1 SAM score verification, EXP-2/3/4 depth-correlation reruns):
+#   every required package is ALREADY INSTALLED in .venv at the versions below.
+#   No installation is needed. The pins below record the versions for reproducibility.
+#   Do NOT reinstall or upgrade.
+#
+# Note: the original results were produced on Kaggle with Python 3.12.12, torch 2.10.0+cu128,
+# diffusers 0.36.0, transformers 5.0.0, accelerate 1.12.0, numpy 2.0.2 (from notebook pip logs).
+# Outputs will not be bit-identical to Kaggle.
+
+# --- already installed (pinned to current .venv versions) ---
+torch==2.14.1+cu132          # CUDA build; install source is the PyTorch cu132 index, not PyPI
+torchvision==0.29.1+cu132
+diffusers==0.41.0            # StableDiffusionControlNetPipeline, StableDiffusionPipeline, UniPCMultistepScheduler (imports verified)
+transformers==5.20.2         # depth-estimation pipeline (Depth Anything; DPT for optional O2)
+accelerate==1.15.0           # enable_model_cpu_offload (optional)
+huggingface_hub==1.33.0
+safetensors==0.8.0
+segment-anything==1.0        # SAM ViT-B (EXP-1)
+numpy==2.2.6
+scipy==1.15.3                # pearsonr
+pandas==2.3.3
+pillow==12.3.0
+opencv-python==5.1.0.95      # present; only needed if Canny is used (not planned)
+matplotlib==3.10.9           # figures only
+
+# --- OPTIONAL: only if EXP-5 (seeded personalization rerun, O5) is approved ---
+# Not installed. The original notebook used OpenAI CLIP from git (commit d05afc436d78f1c48dc0dbf8e5980a9d471f35f6).
+# ftfy==6.3.1
+# git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
+
+# --- NOT NEEDED for the camera-ready plan (listed to prevent unnecessary installs) ---
+# xformers        (PyTorch SDPA is available; xformers was installed on Kaggle but never enabled)
+# controlnet-aux  (installed on Kaggle but never used)
+# h5py            (only for NYU Depth V2, which is excluded)
+# flask, pyngrok  (backend serving only; no backend work is planned)

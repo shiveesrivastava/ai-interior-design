@@ -1,0 +1,96 @@
+# config_proposed.yaml - PROPOSAL ONLY
+# Values are copied from reference/interior-ai-main.ipynb (cell numbers given).
+# "CONFIRM" marks settings that need author confirmation before running.
+
+dataset:
+  path: data/roomai-test-set            # canonical 29-image dataset
+  expected_count: 29                    # 12 living_room, 10 bedroom, 7 dining_room (verified from filenames)
+  extensions: [".jpg", ".jpeg", ".png"]
+  order: sorted_by_filename             # the notebook used unsorted os.listdir; sorting fixes the order
+  resize: [512, 512]                    # Image.open(p).convert("RGB").resize((512, 512)), all cells
+  added_after_original_runs:            # CONFIRM (inferred from file timestamps): the 4 low-light additions
+    - living_room_10.jpg
+    - living_room_11.jpg
+    - living_room_12.jpg
+    - bedroom_10.jpg
+  labels_file: data/labels_size_lighting.csv   # CONFIRM: to be created BY THE AUTHOR (filename,size,lighting); does not exist yet
+  size_levels: [small, medium, large]          # paper VI-A
+  lighting_levels: [bright, normal, dim]       # paper VI-A
+
+models:
+  stable_diffusion:
+    repo: runwayml/stable-diffusion-v1-5       # cells 2, 55
+    kaggle_snapshot: 451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+    fallback_repo: null                        # CONFIRM: archival mirror of identical v1.5 weights if the repo is unavailable (paper ref [14])
+    dtype: float16
+    safety_checker: enabled                    # as in the original; log nsfw flags. CONFIRM
+  controlnet_depth:
+    repo: lllyasviel/sd-controlnet-depth       # cell 2
+    dtype: float16
+    conditioning_scale: 1.0                    # not passed in cells 49/55-58/62-63, so the diffusers default (1.0) applied; cell 36 sets COND_SCALE = 1.0
+  depth_estimator:
+    repo: LiheYoung/depth-anything-base-hf     # cell 3
+    output_used: depth                         # 8-bit "depth" PIL map resized to 512 (cells 49, 55); also used as the ControlNet conditioning
+  sam:
+    checkpoint: sam_vit_b_01ec64.pth           # cell 11
+    model_type: vit_b
+  midas_crosscheck:                            # OPTIONAL O2 only
+    enabled: false                             # CONFIRM
+    repo: Intel/dpt-large                      # cell 37
+    output_used: predicted_depth               # float map, bicubic to 512 (cell 38)
+  clip:                                        # OPTIONAL O5 only
+    enabled: false
+    model: ViT-B/32                            # cell 16
+
+generation:
+  scheduler: UniPCMultistepScheduler           # cell 2
+  num_inference_steps: 20                      # cells 49, 55-58, 62-63
+  guidance_scale: 7.5
+  negative_prompt: "ugly, blurry, cartoon, unrealistic"
+  generator_device: cpu                        # cell 36 convention
+  seeds: [0]                                   # one generation per room x condition (original protocol); [0,1,2,3,4] = optional O4. CONFIRM
+  cpu_offload: false                           # original used enable_model_cpu_offload(); optional on 8 GB, does not change outputs materially. CONFIRM
+  attention_slicing: false                     # original enabled it on T4; not needed with SDPA. CONFIRM
+
+experiments:
+  exp1_sam_score:                              # MANDATORY (R3-1); cell 51
+    clicks: [[256, 256], [180, 300], [330, 300], [256, 350]]
+    point_labels: [1]
+    multimask_output: false
+    report: [mean, std_ddof1, min, max, count_above_1]
+    subsets: [all_29, original_25]
+    reference_values_original_25: {mean: 0.8470, std: 0.1484, min: 0.3326, max: 1.0143, n: 100}   # paper VI-E
+  exp2_styles:                                 # MANDATORY (R3-3/R3-2); cell 49 prompts verbatim
+    styles:
+      scandinavian: "modern scandinavian living room, warm lighting, minimal, photorealistic"
+      industrial: "industrial loft, exposed brick, dark tones, photorealistic"
+      bohemian: "bohemian room, earth tones, plants, warm, photorealistic"
+      luxury: "luxury room, gold accents, velvet, photorealistic"
+    metric: pearson_depth_anything             # pearsonr over all 512x512 pixels
+    reference_values_original_25: {mean: 0.9707, std: 0.0237, n: 100}   # paper VI-B (unseeded; no exact match expected)
+  exp3_size_lighting:                          # MANDATORY (R3-3), blocked on labels_file; cells 62-63
+    prompt: "a modern scandinavian living room, warm lighting, photorealistic"
+    reuse_outputs_from: exp4_ablation.full     # same prompt and pipeline
+  exp4_ablation:                               # OPTIONAL O1 (strongly recommended); cells 55-58
+    enabled: true                              # CONFIRM
+    prompt: "a modern scandinavian living room, warm lighting, photorealistic"
+    generic_prompt: "a beautiful room, photorealistic, interior design magazine"
+    conditions: [full, sd_only, blank_white_map, generic_prompt]
+    blank_map_value: 255
+    paper_subset_five: [living_room_07.jpg, dining_room_05.jpg, bedroom_05.jpg, bedroom_01.jpg, bedroom_08.jpg]  # paper VI-G
+
+statistics:
+  std_ddof: 1                                  # paper states sample std
+  bootstrap_ci:                                # OPTIONAL O3; boot_ci from cell 36
+    enabled: true                              # CONFIRM
+    resamples: 10000
+    seed: 0
+    level: 0.95
+    unit: room
+  significance_tests: none                     # paper: descriptive only
+
+outputs:
+  root: outputs/
+  save_images: true
+  write_manifest: outputs/manifest.csv         # filename, room_type, sha256, width, height
+  run_info: true                               # GPU, package versions, model repos and revisions

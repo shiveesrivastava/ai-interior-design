@@ -1,0 +1,47 @@
+{
+  "created": "2026-12-12T16:00:11",
+  "std_convention": "sample standard deviation (ddof=1); population std (ddof=0) also stored for comparison with notebook code",
+  "source_csv": "D:\\Anagha MR\\RoomAI_Camera_Ready\\outputs\\exp3_size_lighting\\depth_corr.csv",
+  "nsfw_flagged_rows": [],
+  "paper_reported_for_reference": {
+    "exp2_overall_original25": {
+      "mean": 0.9707,
+      "std": 0.0237,
+      "n": 100
+    },
+    "exp2_per_style_original25": {
+      "scandinavian": 0.9758,
+      "luxury": 0.9739,
+      "bohemian": 0.9688,
+      "industrial": 0.9642
+    },
+    "exp3_size_original_labels": {
+      "Small": [
+        0.9652,
+        9
+      ],
+      "Medium": [
+        0.9853,
+        7
+      ],
+      "Large": [
+        0.9637,
+        9
+      ]
+    },
+    "exp3_lighting_original_labels": {
+      "Bright": [
+        0.9755,
+        11
+      ],
+      "Normal": [
+        0.9811,
+        10
+      ],
+      "Dim": [
+        0.9658,
+        4
+      ]
+    }
+  }
+}

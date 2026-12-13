@@ -1,0 +1,25 @@
+{
+  "started": "2026-12-12T14:21:50",
+  "hf": {
+    "LiheYoung/depth-anything-base-hf": {
+      "revision": "fbce2ff06a429af8a3fdb9296c6a922a37e43482",
+      "local_path": "C:\\Users\\Anagha\\.cache\\huggingface\\hub\\models--LiheYoung--depth-anything-base-hf\\snapshots\\fbce2ff06a429af8a3fdb9296c6a922a37e43482"
+    },
+    "lllyasviel/sd-controlnet-depth": {
+      "revision": "35e42a3ea49845b3c76f202f145f257b9fb1b7d4",
+      "local_path": "C:\\Users\\Anagha\\.cache\\huggingface\\hub\\models--lllyasviel--sd-controlnet-depth\\snapshots\\35e42a3ea49845b3c76f202f145f257b9fb1b7d4"
+    },
+    "stable-diffusion-v1-5/stable-diffusion-v1-5": {
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "local_path": "C:\\Users\\Anagha\\.cache\\huggingface\\hub\\models--stable-diffusion-v1-5--stable-diffusion-v1-5\\snapshots\\451f4fe16113bff5a5d2269ed5ad43b0592e9a14"
+    }
+  },
+  "sam": {
+    "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
+    "path": "D:\\Anagha MR\\RoomAI_Camera_Ready\\models\\sam_vit_b_01ec64.pth",
+    "bytes": 375042383,
+    "md5": "01ec64d29a2fca3f0661936605ae66f8",
+    "sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912"
+  },
+  "finished": "2026-12-12T15:08:37"
+}

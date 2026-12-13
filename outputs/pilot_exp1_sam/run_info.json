@@ -1,0 +1,66 @@
+{
+  "experiment": "EXP-1 SAM predicted mask-quality score",
+  "started": "2026-12-12T14:24:58",
+  "status": "complete (pilot, not final)",
+  "notebook_cells": "11 (load), 51 (protocol)",
+  "model": "SAM ViT-B sam_vit_b_01ec64.pth",
+  "clicks_xy_512": [
+    [
+      256,
+      256
+    ],
+    [
+      180,
+      300
+    ],
+    [
+      330,
+      300
+    ],
+    [
+      256,
+      350
+    ]
+  ],
+  "point_labels": [
+    1
+  ],
+  "multimask_output": false,
+  "preprocessing": "PIL open -> RGB -> resize((512,512)) default resample",
+  "seed": null,
+  "seed_note": "SAM inference is deterministic; no seed is used",
+  "files": [
+    "bedroom_01.jpg",
+    "bedroom_02.jpg",
+    "bedroom_03.jpg",
+    "bedroom_04.jpg",
+    "bedroom_05.jpg"
+  ],
+  "manifest_sha256": "2e65e41f5b690e6e5a2a45479495621a1f2946ca0c28d45698371be2f2231035",
+  "std_convention": "sample standard deviation (ddof=1); population std (ddof=0) also stored for comparison with notebook code",
+  "env": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.14.1+cu132",
+    "diffusers": "0.41.0",
+    "transformers": "5.20.2",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "PIL": "12.3.0",
+    "segment_anything": "installed (no __version__)",
+    "safetensors": "0.8.0",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cuda_runtime": "13.2",
+    "gpu_total_mem_gib": 7.996
+  },
+  "metric_note": "SamPredictor.predict 'scores' = predicted IoU from iou_prediction_head (MLP, no sigmoid). Model self-estimate, unbounded, not ground-truth IoU.",
+  "errors": [],
+  "runtime_s_total": 13.304368000011891,
+  "peak_cuda_mem_allocated_gib": 2.706261157989502,
+  "peak_cuda_mem_reserved_gib": 3.03125,
+  "n_masks": 20,
+  "expected_masks": 20,
+  "finished": "2026-12-12T14:25:24"
+}

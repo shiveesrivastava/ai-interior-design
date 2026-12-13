@@ -1,0 +1,57 @@
+{
+  "canonical_29": {
+    "n": 20,
+    "mean": 0.8352919846773148,
+    "min": 0.43464669585227966,
+    "max": 1.0037130117416382,
+    "std_pop_ddof0": 0.16007740796748277,
+    "std_sample_ddof1": 0.16423595523254086,
+    "stats_on_round4_values": {
+      "n": 20,
+      "mean": 0.835295,
+      "min": 0.4346,
+      "max": 1.0037,
+      "std_pop_ddof0": 0.16007920687896976,
+      "std_sample_ddof1": 0.16423780087678386
+    },
+    "count_gt_1": 1
+  },
+  "original_25_subset": {
+    "n": 20,
+    "mean": 0.8352919846773148,
+    "min": 0.43464669585227966,
+    "max": 1.0037130117416382,
+    "std_pop_ddof0": 0.16007740796748277,
+    "std_sample_ddof1": 0.16423595523254086,
+    "stats_on_round4_values": {
+      "n": 20,
+      "mean": 0.835295,
+      "min": 0.4346,
+      "max": 1.0037,
+      "std_pop_ddof0": 0.16007920687896976,
+      "std_sample_ddof1": 0.16423780087678386
+    },
+    "count_gt_1": 1
+  },
+  "added_4_only": {
+    "n": 0,
+    "stats_on_round4_values": {
+      "n": 0
+    },
+    "count_gt_1": 0
+  },
+  "paper_reported_original_25": {
+    "mean": 0.847,
+    "std": 0.1484,
+    "min": 0.3326,
+    "max": 1.0143,
+    "n": 100
+  },
+  "per_image_mean": {
+    "bedroom_01.jpg": 0.8451590985059738,
+    "bedroom_02.jpg": 0.8406123667955399,
+    "bedroom_03.jpg": 0.9025729298591614,
+    "bedroom_04.jpg": 0.8191061541438103,
+    "bedroom_05.jpg": 0.7690093740820885
+  }
+}

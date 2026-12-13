@@ -51,3 +51,40 @@ backend/venv/
 backend/__pycache__/
 mobile_app/.dart_tool/
 mobile_app/build/
+
+# ===== ML experiments (camera-ready) =====
+
+# Python virtual environment (rebuild with: pip install -r requirements.txt)
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Model weights (rebuild with: python src/download_models.py)
+# Leading slash = only the root-level "models", NOT mobile_app/lib/models (Dart code)
+/models
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Large third-party datasets (licensed; download from source)
+data/ADEChallengeData2016/
+data/nyu_depth_v2/
+
+# Generated experiment images (CSV/JSON results are kept)
+outputs/**/*.png
+
+# Run logs
+logs/
+
+# Paper drafts and reviewer files
+reference/*.pdf
+reference/*.PDF
+
+# Secrets and OS clutter
+.env
+*.env
+Thumbs.db
+desktop.ini

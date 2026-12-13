@@ -1,0 +1,30 @@
+filename,room_type,size,lighting,width,height,mode,format,bytes,sha256,in_original_25,added_dark_room
+bedroom_01.jpg,bedroom,Medium,Normal,3400,2267,RGB,JPEG,830901,303cd12ffbc0696c9e59d238e61a1d51aadb007644bccaae64e30455985a41db,True,False
+bedroom_02.jpg,bedroom,Small,Normal,3400,2267,RGB,JPEG,1143910,e6cc65601b30dfcffe317f87f4d7cbed0ac67d10bb3aa09d93cda557b57cbff1,True,False
+bedroom_03.jpg,bedroom,Large,Bright,5458,3639,RGB,JPEG,3467015,12d2426a5db0d812e9b6876fee2d28c66f016a0ea71b802ffa0b5bafb3387879,True,False
+bedroom_04.jpg,bedroom,Small,Bright,6000,4000,RGB,JPEG,2056479,a9827b31602057a98b26a7bfb260d10017a3ee8348bdda20c0e33e4d6ec469ef,True,False
+bedroom_05.jpg,bedroom,Small,Normal,3400,3000,RGB,JPEG,1423920,00c1ecf70030097a9836288f93526a5e49a69f2bdb9a3c2f558f6ec14b3fccd1,True,False
+bedroom_06.jpg,bedroom,Small,Normal,4500,8000,RGB,JPEG,3392833,bcbdf67402dd02e339d91652b90702232429a456213e8d4c79e47ee42648f383,True,False
+bedroom_07.jpg,bedroom,Small,Bright,4096,4096,RGB,JPEG,2361468,1171134f1f68356aaa0639c029e1d9f2072452178b3ae714f269f969fb4e587e,True,False
+bedroom_08.jpg,bedroom,Small,Normal,6000,6000,RGB,JPEG,4002372,2d056feb744e1fb78648898fdb4eedc8025a374bb2b5c49cbb735db32409c2bf,True,False
+bedroom_09.jpg,bedroom,Small,Normal,4096,4096,RGB,JPEG,2755248,f06de3e2a87b9e73d7ad2c4b46e17f7c37b94f2fe6fcb747d173ff2692ea48a3,True,False
+bedroom_10.jpg,bedroom,Small,Dim,3000,1656,RGB,JPEG,774052,8ee9b6dc74c82b0650b883b339722c8d0a9a1f5d91831e89e94fa4292697ad52,False,True
+dining_room_01.jpg,dining room,Small,Normal,3495,3200,RGB,JPEG,1914614,d0b98286a391a0a3d7381d4712b6897fff474954abf4dd2153789c556d2cec8a,True,False
+dining_room_02.jpg,dining room,Medium,Bright,6960,4640,RGB,JPEG,2287596,fa8e1e293b44f58a884fe29bedf066e4291ec0d4fece92e19a0d8fa96e17883b,True,False
+dining_room_03.jpg,dining room,Small,Bright,5085,3585,RGB,JPEG,1894952,85ac1e5d9884a216294ae450a59da1a9e3850b9a5d30d091ae83d0c9857110ae,True,False
+dining_room_04.jpg,dining room,Medium,Bright,6240,4160,RGB,JPEG,1755278,48c07d24d1d0363b43f951e5623c051050b8ea409df92b231a2c23949375f0af,True,False
+dining_room_05.jpg,dining room,Large,Bright,6240,4160,RGB,JPEG,2230304,ef9de972606b4e75b959b779164dad861b61d0c6145a4307cc58efe082254217,True,False
+dining_room_06.jpg,dining room,Small,Dim,3400,2267,RGB,JPEG,1001769,b77ccdfd26066e775e09d360489874795f833a5a30a5bdff492fed6e0e59455b,True,False
+dining_room_07.jpg,dining room,Small,Normal,3000,4000,RGB,JPEG,1899511,3616b6e7d05694334e340bf54ac1e45871f59fda3a871659a5dc3f6ed05ffa72,True,False
+living_room_01.jpg,living room,Large,Bright,6000,4000,RGB,JPEG,2709195,ed78137227dec8b4339c3ddca8becaa4cb18c2069fa0d70bd635d69d34b3f859,True,False
+living_room_02.jpg,living room,Medium,Normal,9504,6336,RGB,JPEG,14173984,9a305c29d0dd8b926e0e3c37c17ab4d350d1c8e5528db1378cc654352b080c13,True,False
+living_room_03.jpg,living room,Small,Dim,2500,2500,RGB,JPEG,1290681,4ce310c9374eb3ebb84e58e1ed0bc87e3661f23728cb36362af419e87db5d189,True,False
+living_room_04.jpg,living room,Medium,Bright,3840,2160,RGB,JPEG,264199,3cb29dd1dcb8da65810b161d42556f0dbdd4125d8f0ddcab7d81d004b89eb5ad,True,False
+living_room_05.jpg,living room,Medium,Normal,3458,2456,RGB,JPEG,943163,e3383d84cbb6c6711a67a65cd70a5d156488f1b41dc0161f1a4c8e0491f14e9d,True,False
+living_room_06.jpg,living room,Medium,Bright,6616,3676,RGB,JPEG,2277531,acc568ef8c938839489a8dd7007b8875ebae30d03f8e4859aeb5eba121273423,True,False
+living_room_07.jpg,living room,Small,Normal,2000,2500,RGB,JPEG,776404,db5ef7eee7cf01d32216004f5d93a34152d03cc5c78e865bcd9f1f77473150ba,True,False
+living_room_08.jpg,living room,Large,Normal,4000,2500,RGB,JPEG,1458981,ff21578e06d618088470770f00609d163d08c8fc884db06e502871fafc0c8ed4,True,False
+living_room_09.jpg,living room,Small,Bright,8533,4800,RGB,JPEG,2829562,f4f17f28e513fe880506623ffd278ecec7d4bea7181d559a9522bd0155112305,True,False
+living_room_10.jpg,living room,Small,Dim,6016,4016,RGB,JPEG,2317503,e2c0ec123a8c4c56f741ae3e8cc819c7614b92b74421520d9ab4f2475e2f615b,False,True
+living_room_11.jpg,living room,Small,Dim,4608,3072,RGB,JPEG,881763,246c429aaf74ef20400dd360d4ad2f93639da131587299b3fcc05d9a25e4d584,False,True
+living_room_12.jpg,living room,Medium,Dim,3740,2493,RGB,JPEG,807653,c74613a0024b4af58024ca3370d58026cb16083184c5f01e87402ea55dd032d9,False,True
